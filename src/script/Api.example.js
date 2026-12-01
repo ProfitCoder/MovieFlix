@@ -1,5 +1,5 @@
 //API
-const urlBase = "https://www.omdbapi.com/?apikey=c98422f3";
+const urlBase = "https://www.omdbapi.com/?apikey=TU_CLAVE";
 
 export let api = `${urlBase}&type=movie`;
 
