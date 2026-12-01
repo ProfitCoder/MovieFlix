@@ -32,14 +32,25 @@ main {
     flex: 1;
     width: min(calc(100% - 32px), 1200px);
     margin: 0 auto;
-    padding-bottom: 40px;
+    padding: 12px 0 40px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 180px);
+    align-content: start;
+    align-items: center;
+    gap: 12px;
 }
 
-#titulo {
-    display: block;
-    width: min(100%, 540px);
-    margin: 0 auto 32px;
-    padding: 15px 20px;
+label[for="tipo"] {
+    color: #b7b0b7;
+    font-size: 0.9rem;
+}
+
+#titulo,
+#tipo {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    margin: 0;
     border: 1px solid #48434a;
     border-radius: 28px;
     background: #1d1c22;
@@ -47,22 +58,36 @@ main {
     font: inherit;
 }
 
+#titulo {
+    padding: 12px 20px;
+}
+
+#tipo {
+    padding: 0 16px;
+    color-scheme: dark;
+    cursor: pointer;
+}
+
 #titulo::placeholder {
     color: #b7b0b7;
 }
 
-#titulo:focus-visible {
+#titulo:focus-visible,
+#tipo:focus-visible {
     outline: 2px solid #ff665f;
     outline-offset: 3px;
 }
 
 #resultados {
+    grid-column: 1 / -1;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
     gap: 20px;
+    margin-top: 16px;
 }
 
 #resultados > div {
+    min-width: 0;
     overflow: hidden;
     border: 1px solid #353239;
     border-radius: 14px;
@@ -70,9 +95,11 @@ main {
     transition: border-color 180ms ease, transform 180ms ease;
 }
 
-#resultados > div:hover {
-    border-color: #ff665f;
-    transform: translateY(-4px);
+@media (hover: hover) {
+    #resultados > div:hover {
+        border-color: #ff665f;
+        transform: translateY(-4px);
+    }
 }
 
 #resultados img {
@@ -86,6 +113,7 @@ main {
 #resultados p {
     margin: 12px 14px 0;
     font-weight: bold;
+    overflow-wrap: anywhere;
 }
 
 #resultados p:last-child {
@@ -101,4 +129,27 @@ footer {
     color: #b7b0b7;
     text-align: center;
     font-size: 0.85rem;
+}
+
+footer p {
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 32px 16px 24px;
+    }
+
+    main {
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    #titulo {
+        grid-column: 1 / -1;
+    }
+
+    #resultados {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
 }

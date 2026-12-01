@@ -3,14 +3,23 @@
 * Date: 24/11/2026
 */
 
-import { api } from "./Api.js";
+import { api, cambiarTipo } from "./Api.js";
 
+const tipo = document.getElementById("tipo");
 const principal = document.getElementById("resultados");
 const titulo = document.getElementById("titulo");
 const imgReserva = "./src/img/PosterError.png";
 
 titulo.addEventListener("input",buscarPeli);
 window.addEventListener("scroll",mostarRestoPelis);
+tipo.addEventListener("change", () => {
+    cambiarTipo(tipo.value);
+
+    if (titulo.value.trim()) 
+    {
+        buscarPeli();
+    }
+});
 
 function buscarPeli()
 {
@@ -139,4 +148,11 @@ function mostarRestoPelis()
         });
     }
     
+}
+
+
+
+function mostrarDetallesClick()
+{
+
 }
