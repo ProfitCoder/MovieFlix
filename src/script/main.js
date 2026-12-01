@@ -7,9 +7,10 @@ import { api } from "./Api.js";
 
 const principal = document.getElementById("resultados");
 const titulo = document.getElementById("titulo");
-const imgReserva = "./src/img/Posternodisponible.png";
+const imgReserva = "./src/img/PosterError.png";
 
 titulo.addEventListener("input",buscarPeli);
+window.addEventListener("scroll",mostarRestoPelis);
 
 function buscarPeli()
 {
@@ -33,10 +34,17 @@ function buscarPeli()
                 const p1 = document.createElement("p");
                 const p2 = document.createElement("img");
 
+                p2.addEventListener("error", () => {
+                    p2.src = imgReserva;
+                }, { once: true });
+
                 p.textContent = movies.Title;
                 p1.textContent = movies.Year;
 
-                if(movies.Poster != "N/A")
+                let siEstaVacio = (movies.Poster != "");
+                let siNoContieneFoto = (movies.Poster != "N/A");
+
+                if(siNoContieneFoto && siEstaVacio)
                 {
                     p2.src = movies.Poster;
                 }
@@ -54,4 +62,81 @@ function buscarPeli()
             }
         }
     );
+}
+
+
+function mostarRestoPelis()
+{
+    if(window.innerHeight + window.scrollY >= document.body.offsetHeight - 100)
+    {
+        const consulta = titulo.value;
+        const primeraTarjeta = principal.firstElementChild;
+
+        if (!consulta.trim() || !primeraTarjeta || primeraTarjeta.dataset.cargando) {
+            return;
+        }
+
+        const pagina = Number(primeraTarjeta.dataset.pagina || 2);
+        if (pagina > 100) return;
+
+        primeraTarjeta.dataset.cargando = "true";
+
+        fetch(`${api}&s=${encodeURIComponent(consulta)}&page=${pagina}`)
+        .then(response => response.json())
+        .then(
+            data => {
+
+                if (titulo.value !== consulta || principal.firstElementChild !== primeraTarjeta) {
+                    return;
+                }
+
+                if (!data.Search || data.Search.length === 0) {
+                    primeraTarjeta.dataset.pagina = "101";
+                    return;
+                }
+
+                for(const movies of data.Search)
+                {
+                    const divNow = document.createElement("div");
+
+                    const p = document.createElement("p");
+                    const p1 = document.createElement("p");
+                    const p2 = document.createElement("img");
+
+                    p2.addEventListener("error", () => {
+                        p2.src = imgReserva;
+                    }, { once: true });
+
+                    p.textContent = movies.Title;
+                    p1.textContent = movies.Year;
+
+                    let siEstaVacio = (movies.Poster != "");
+                    let siNoContieneFoto = (movies.Poster != "N/A");
+
+                    if(siNoContieneFoto && siEstaVacio)
+                    {
+                        p2.src = movies.Poster;
+                    }
+                    else
+                    {
+                        p2.src = imgReserva;
+                    }
+                    
+
+                    divNow.appendChild(p2);
+                    divNow.appendChild(p);
+                    divNow.appendChild(p1);
+
+                    principal.appendChild(divNow);
+                }
+
+                primeraTarjeta.dataset.pagina = pagina + 1;
+            }
+        )
+        .catch(console.error)
+        .finally(() => {
+            delete primeraTarjeta.dataset.cargando;
+        });
+    }
+    
 }
