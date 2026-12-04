@@ -45,7 +45,7 @@ function buscarPeli()
 
                 p2.addEventListener("error", () => {
                     p2.src = imgReserva;
-                }, { once: true });
+                });
 
                 p.textContent = movies.Title;
                 p1.textContent = movies.Year;
@@ -61,14 +61,19 @@ function buscarPeli()
                 {
                     p2.src = imgReserva;
                 }
-                
 
                 divNow.appendChild(p2);
                 divNow.appendChild(p);
                 divNow.appendChild(p1);
 
                 principal.appendChild(divNow);
+
+                divNow.addEventListener("click", () => {
+                        mostrarDetallesClick(movies.imdbID);
+                });
             }
+
+            //console.log(movies);
         }
     );
 }
@@ -106,6 +111,7 @@ function mostarRestoPelis()
 
                 for(const movies of data.Search)
                 {
+                    
                     const divNow = document.createElement("div");
 
                     const p = document.createElement("p");
@@ -137,6 +143,10 @@ function mostarRestoPelis()
                     divNow.appendChild(p1);
 
                     principal.appendChild(divNow);
+
+                    divNow.addEventListener("click", () => {
+                        mostrarDetallesClick(movies.imdbID);
+                    });
                 }
 
                 primeraTarjeta.dataset.pagina = pagina + 1;
@@ -152,7 +162,17 @@ function mostarRestoPelis()
 
 
 
-function mostrarDetallesClick()
+function mostrarDetallesClick(moviesInfo)
 {
+    fetch(`${api}&i=${encodeURIComponent(moviesInfo)}&plot=full`)
+    .then(response => response.json())
+    .then(
+        detalles => 
+        {
+            const divDetails = document.createElement("div");
+            const s = "";
 
+            console.log(detalles);
+        }
+    )
 }
