@@ -120,7 +120,7 @@ function mostarRestoPelis()
 
                     p2.addEventListener("error", () => {
                         p2.src = imgReserva;
-                    }, { once: true });
+                    });
 
                     p.textContent = movies.Title;
                     p1.textContent = movies.Year;
@@ -169,10 +169,45 @@ function mostrarDetallesClick(moviesInfo)
     .then(
         detalles => 
         {
-            const divDetails = document.createElement("div");
-            const s = "";
-
             console.log(detalles);
+            const divDetails = document.createElement("div");
+
+            const imagen = document.createElement("img");
+            const nombre = document.createElement("h2");
+            const actores = document.createElement("p");
+            const rating = document.createElement("p");
+            const taquilla = document.createElement("p");
+            const dequeVa = document.createElement("p");
+
+            imagen.src = detalles.Poster;
+            imagen.alt = `Póster de ${detalles.Title}`;
+
+            nombre.textContent = detalles.Title;
+            actores.textContent = `Actores: ${detalles.Actors}`;
+            rating.textContent = `Puntuación: ${detalles.imdbRating}`;
+            taquilla.textContent = `Taquilla: ${detalles.BoxOffice ?? "No disponible"}`;
+            dequeVa.textContent = `Detalles: ${detalles.Plot}`;
+
+            divDetails.appendChild(imagen);
+            divDetails.appendChild(nombre);
+            divDetails.appendChild(actores);
+            divDetails.appendChild(rating);
+            divDetails.appendChild(taquilla);
+            divDetails.appendChild(dequeVa);
+
+            const fondo = document.createElement("div");
+            fondo.className = "fondo-detalles";
+            divDetails.className = "detalles-pelicula";
+
+            fondo.appendChild(divDetails);
+
+            fondo.addEventListener("click", (evento) => {
+                if (evento.target === fondo) {
+                    fondo.remove();
+                }
+            });
+
+            document.body.appendChild(fondo);
         }
     )
 }
