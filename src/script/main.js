@@ -182,11 +182,11 @@ function mostrarDetallesClick(moviesInfo)
             imagen.src = detalles.Poster;
             imagen.alt = `Póster de ${detalles.Title}`;
 
-            nombre.textContent = detalles.Title;
-            actores.textContent = `Actores: ${detalles.Actors}`;
-            rating.textContent = `Puntuación: ${detalles.imdbRating}`;
-            taquilla.textContent = `Taquilla: ${detalles.BoxOffice ?? "No disponible"}`;
-            dequeVa.textContent = `Detalles: ${detalles.Plot}`;
+            nombre.textContent = detalles.Title || "Unknonw";
+            actores.textContent = `Actores: ${detalles.Actors || "Unknonw"}`;
+            rating.textContent = `Puntuación: ${detalles.Ratings[0].Value || detalles.imdbRating}`;
+            taquilla.textContent = `Taquilla: ${detalles.BoxOffice || "Unknonw"}`;
+            dequeVa.textContent = `Detalles: ${detalles.Plot || "Unknonw"}`;
 
             divDetails.appendChild(imagen);
             divDetails.appendChild(nombre);
